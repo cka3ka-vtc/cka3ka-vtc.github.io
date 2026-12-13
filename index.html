@@ -1360,6 +1360,7 @@
                     <option value="Греция">Греция</option>
                     <option value="Дания">Дания</option>
                     <option value="Испания">Испания</option>
+                    <option value="Исландия">Исландия</option>
                     <option value="Италия">Италия</option>
                     <option value="Латвия">Латвия</option>
                     <option value="Нидерланды">Нидерланды</option>
@@ -1406,492 +1407,145 @@
     <script>
         (function() {
             /* ==================== ДАННЫЕ ПЕРЕПРАВ ==================== */
-            const allFerries = [{
-                    country: "Албания",
-                    route: "Дуррес ⟷ Анкона",
-                    distance: 580
-                },
-                {
-                    country: "Албания",
-                    route: "Дуррес ⟷ Бари",
-                    distance: 225
-                },
-                {
-                    country: "Германия",
-                    route: "Росток ⟷ Гедсер",
-                    distance: 65
-                },
-                {
-                    country: "Германия",
-                    route: "Росток ⟷ Треллеборг",
-                    distance: 180
-                },
-                {
-                    country: "Германия",
-                    route: "Травемюнде ⟷ Хельсинки",
-                    distance: 1256
-                },
-                {
-                    country: "Германия",
-                    route: "Травемюнде ⟷ Лиепая",
-                    distance: 730
-                },
-                {
-                    country: "Германия",
-                    route: "Травемюнде ⟷ Привалл",
-                    distance: 1
-                },
-                {
-                    country: "Дания",
-                    route: "Гедсер ⟷ Росток",
-                    distance: 65
-                },
-                {
-                    country: "Дания",
-                    route: "Эсбьерг ⟷ Кингстон-апон-Халл (Гримсби)",
-                    distance: 615
-                },
-                {
-                    country: "Дания",
-                    route: "Фредериксхавн ⟷ Гётеборг",
-                    distance: 95
-                },
-                {
-                    country: "Дания",
-                    route: "Хиртсхальс ⟷ Берген",
-                    distance: 591
-                },
-                {
-                    country: "Дания",
-                    route: "Хиртсхальс ⟷ Ставангер",
-                    distance: 386
-                },
-                {
-                    country: "Дания",
-                    route: "Хиртсхальс ⟷ Кристиансанн",
-                    distance: 146
-                },
-                {
-                    country: "Великобритания",
-                    route: "Тайн (Ньюкасл-апон-Тайн) ⟷ Эймёйден (Амстердам)",
-                    distance: 509
-                },
-                {
-                    country: "Великобритания",
-                    route: "Кингстон-апон-Халл (Гримсби) ⟷ Эсбьерг",
-                    distance: 615
-                },
-                {
-                    country: "Великобритания",
-                    route: "Кингстон-апон-Халл (Гримсби) ⟷ Европорт (Роттердам)",
-                    distance: 370
-                },
-                {
-                    country: "Великобритания",
-                    route: "Харидж (Филикстоу) ⟷ Европорт (Роттердам)",
-                    distance: 207
-                },
-                {
-                    country: "Великобритания",
-                    route: "Дувр ⟷ Кале",
-                    distance: 49
-                },
-                {
-                    country: "Великобритания",
-                    route: "Фолкстон (Дувр) ⟷ Кале(жд)",
-                    distance: 60
-                },
-                {
-                    country: "Великобритания",
-                    route: "Плимут ⟷ Роскоф",
-                    distance: 196
-                },
-                {
-                    country: "Великобритания",
-                    route: "Плимут ⟷ Бильбао",
-                    distance: 842
-                },
-                {
-                    country: "Великобритания",
-                    route: "Плимут ⟷ Сантандер",
-                    distance: 846
-                },
-                {
-                    country: "Греция",
-                    route: "Игуменица (Янина) ⟷ Бари",
-                    distance: 446
-                },
-                {
-                    country: "Греция",
-                    route: "Игуменица (Янина) ⟷ Анкона",
-                    distance: 811
-                },
-                {
-                    country: "Греция",
-                    route: "Игуменица (Янина) ⟷ Триест",
-                    distance: 1026
-                },
-                {
-                    country: "Греция",
-                    route: "Игуменица (Янина) ⟷ Аргостолион",
-                    distance: 246
-                },
-                {
-                    country: "Греция",
-                    route: "Патры ⟷ Бари",
-                    distance: 600
-                },
-                {
-                    country: "Греция",
-                    route: "Патры ⟷ Анкона",
-                    distance: 961
-                },
-                {
-                    country: "Греция",
-                    route: "Патры ⟷ Триест",
-                    distance: 1200
-                },
-                {
-                    country: "Греция",
-                    route: "Патры ⟷ Аргостолион",
-                    distance: 131
-                },
-                {
-                    country: "Греция",
-                    route: "Ханья ⟷ Пирей (Афины)",
-                    distance: 290
-                },
-                {
-                    country: "Греция",
-                    route: "Ханья ⟷ Каламата",
-                    distance: 290
-                },
-                {
-                    country: "Греция",
-                    route: "Ираклион ⟷ Пирей (Афины)",
-                    distance: 320
-                },
-                {
-                    country: "Греция",
-                    route: "Родос ⟷ Пирей (Афины)",
-                    distance: 480
-                },
-                {
-                    country: "Греция",
-                    route: "Хиос ⟷ Кавала",
-                    distance: 350
-                },
-                {
-                    country: "Греция",
-                    route: "Хиос ⟷ Пирей (Афины)",
-                    distance: 290
-                },
-                {
-                    country: "Греция",
-                    route: "Хиос ⟷ Митилена",
-                    distance: 120
-                },
-                {
-                    country: "Греция",
-                    route: "Митилена ⟷ Кавала",
-                    distance: 370
-                },
-                {
-                    country: "Греция",
-                    route: "Ликсури ⟶ Аргостолион",
-                    distance: 6
-                },
-                {
-                    country: "Испания",
-                    route: "Бильбао ⟷ Плимут",
-                    distance: 842
-                },
-                {
-                    country: "Испания",
-                    route: "Сантандер ⟷ Плимут",
-                    distance: 846
-                },
-                {
-                    country: "Испания",
-                    route: "Барселона ⟷ Порто-Торрес (Сассари)",
-                    distance: 578
-                },
-                {
-                    country: "Испания",
-                    route: "Барселона ⟷ Неаполь",
-                    distance: 1050
-                },
-                {
-                    country: "Испания",
-                    route: "Валенсия ⟷ Палермо",
-                    distance: 1250
-                },
-                {
-                    country: "Италия",
-                    route: "Порто-Торрес (Сассари) ⟷ Аяччо",
-                    distance: 135
-                },
-                {
-                    country: "Италия",
-                    route: "Порто-Торрес (Сассари) ⟷ Барселона",
-                    distance: 578
-                },
-                {
-                    country: "Италия",
-                    route: "Кальяри ⟷ Неаполь",
-                    distance: 500
-                },
-                {
-                    country: "Италия",
-                    route: "Кальяри ⟷ Палермо",
-                    distance: 420
-                },
-                {
-                    country: "Италия",
-                    route: "Мессина ⟷ Вилла-Сан-Джованни",
-                    distance: 8
-                },
-                {
-                    country: "Италия",
-                    route: "Палермо ⟷ Валенсия",
-                    distance: 1250
-                },
-                {
-                    country: "Италия",
-                    route: "Палермо ⟷ Неаполь",
-                    distance: 335
-                },
-                {
-                    country: "Италия",
-                    route: "Неаполь ⟷ Барселона",
-                    distance: 1050
-                },
-                {
-                    country: "Италия",
-                    route: "Триест ⟷ Анкона",
-                    distance: 251
-                },
-                {
-                    country: "Италия",
-                    route: "Триест ⟷ Бари",
-                    distance: 735
-                },
-                {
-                    country: "Италия",
-                    route: "Триест ⟷ Игуменица (Янина)",
-                    distance: 1026
-                },
-                {
-                    country: "Италия",
-                    route: "Триест ⟷ Патры",
-                    distance: 1200
-                },
-                {
-                    country: "Италия",
-                    route: "Анкона ⟷ Сплит",
-                    distance: 240
-                },
-                {
-                    country: "Италия",
-                    route: "Анкона ⟷ Дуррес",
-                    distance: 580
-                },
-                {
-                    country: "Италия",
-                    route: "Анкона ⟷ Игуменица (Янина)",
-                    distance: 811
-                },
-                {
-                    country: "Италия",
-                    route: "Анкона ⟷ Патры",
-                    distance: 961
-                },
-                {
-                    country: "Италия",
-                    route: "Бари ⟷ Дуррес",
-                    distance: 225
-                },
-                {
-                    country: "Италия",
-                    route: "Бари ⟷ Игуменица (Янина)",
-                    distance: 446
-                },
-                {
-                    country: "Италия",
-                    route: "Бари ⟷ Патры",
-                    distance: 600
-                },
-                {
-                    country: "Нидерланды",
-                    route: "Эймёйден (Амстердам) ⟷ Тайн (Ньюкасл-апон-Тайн)",
-                    distance: 509
-                },
-                {
-                    country: "Нидерланды",
-                    route: "Европорт (Роттердам) ⟷ Кингстон-апон-Халл (Гримсби)",
-                    distance: 370
-                },
-                {
-                    country: "Нидерланды",
-                    route: "Европорт (Роттердам) ⟷ Харидж (Филикстоу)",
-                    distance: 207
-                },
-                {
-                    country: "Норвегия",
-                    route: "Берген ⟷ Хиртсхальс",
-                    distance: 591
-                },
-                {
-                    country: "Норвегия",
-                    route: "Ставангер ⟷ Хиртсхальс",
-                    distance: 386
-                },
-                {
-                    country: "Норвегия",
-                    route: "Кристиансанн ⟷ Хиртсхальс",
-                    distance: 146
-                },
-                {
-                    country: "Норвегия",
-                    route: "Осло ⟷ Фредериксхавн",
-                    distance: 291
-                },
-                {
-                    country: "Норвегия",
-                    route: "Богнес (Будё) ⟷ Скарбергет (Нарвик)",
-                    distance: 11
-                },
-                {
-                    country: "Норвегия",
-                    route: "Свольвер ⟷ Скутвик (Будё)",
-                    distance: 41
-                },
-                {
-                    country: "Польша",
-                    route: "Гдыня (Гданьск) ⟷ Карлскруна",
-                    distance: 325
-                },
-                {
-                    country: "Польша",
-                    route: "Гданьск ⟷ Нюнесхамн",
-                    distance: 515
-                },
-                {
-                    country: "Финляндия",
-                    route: "Наантали ⟷ Капельшер",
-                    distance: 207
-                },
-                {
-                    country: "Финляндия",
-                    route: "Хельсинки ⟷ Таллин",
-                    distance: 82
-                },
-                {
-                    country: "Финляндия",
-                    route: "Хельсинки ⟷ Травемюнде",
-                    distance: 1256
-                },
-                {
-                    country: "Финляндия",
-                    route: "Вааса ⟷ Умео",
-                    distance: 101
-                },
-                {
-                    country: "Франция",
-                    route: "Кале ⟷ Дувр",
-                    distance: 49
-                },
-                {
-                    country: "Франция",
-                    route: "Кале(жд) ⟷ Фолкстон (Дувр)",
-                    distance: 60
-                },
-                {
-                    country: "Франция",
-                    route: "Роскоф ⟷ Плимут",
-                    distance: 196
-                },
-                {
-                    country: "Франция",
-                    route: "Марсель ⟷ Барселона",
-                    distance: 368
-                },
-                {
-                    country: "Франция",
-                    route: "Марсель ⟷ Порто-Веккью",
-                    distance: 460
-                },
-                {
-                    country: "Франция",
-                    route: "Аяччо ⟷ Порто-Торрес (Сассари)",
-                    distance: 135
-                },
-                {
-                    country: "Швеция",
-                    route: "Гётеборг ⟷ Фредериксхавн",
-                    distance: 95
-                },
-                {
-                    country: "Швеция",
-                    route: "Треллеборг ⟷ Росток",
-                    distance: 180
-                },
-                {
-                    country: "Швеция",
-                    route: "Карлскруна ⟷ Гдыня (Гданьск)",
-                    distance: 325
-                },
-                {
-                    country: "Швеция",
-                    route: "Нюнесхамн ⟷ Гданьск",
-                    distance: 515
-                },
-                {
-                    country: "Швеция",
-                    route: "Нюнесхамн ⟷ Вентспилс",
-                    distance: 276
-                },
-                {
-                    country: "Швеция",
-                    route: "Капельшер ⟷ Палдиски",
-                    distance: 284
-                },
-                {
-                    country: "Швеция",
-                    route: "Капельшер ⟷ Наантали",
-                    distance: 207
-                },
-                {
-                    country: "Швеция",
-                    route: "Умео ⟷ Вааса",
-                    distance: 101
-                },
-                {
-                    country: "Эстония",
-                    route: "Таллин ⟷ Хельсинки",
-                    distance: 82
-                },
-                {
-                    country: "Эстония",
-                    route: "Палдиски ⟷ Капельшер",
-                    distance: 284
-                },
-                {
-                    country: "Латвия",
-                    route: "Вентспилс ⟷ Нюнесхамн",
-                    distance: 276
-                },
-                {
-                    country: "Латвия",
-                    route: "Лиепая ⟷ Травемюнде",
-                    distance: 730
-                },
-                {
-                    country: "Хорватия",
-                    route: "Сплит ⟷ Анкона",
-                    distance: 240
-                }
-            ];
+            const allFerries = [
+    // Албания
+    { country: "Албания", route: "Дуррес ⟷ Анкона", distance: 580 },
+    { country: "Албания", route: "Дуррес ⟷ Бари", distance: 225 },
+    
+    // Германия
+    { country: "Германия", route: "Росток ⟷ Гедсер", distance: 65 },
+    { country: "Германия", route: "Росток ⟷ Треллеборг", distance: 180 },
+    { country: "Германия", route: "Травемюнде ⟷ Хельсинки", distance: 1256 },
+    { country: "Германия", route: "Травемюнде ⟷ Лиепая", distance: 730 },
+    { country: "Германия", route: "Травемюнде ⟷ Привалл", distance: 1 },
+    
+    // Дания
+    { country: "Дания", route: "Гедсер ⟷ Росток", distance: 65 },
+    { country: "Дания", route: "Эсбьерг ⟷ Кингстон-апон-Халл (Гримсби)", distance: 615 },
+    { country: "Дания", route: "Фредериксхавн ⟷ Гётеборг", distance: 95 },
+    { country: "Дания", route: "Хиртсхальс ⟷ Берген", distance: 591 },
+    { country: "Дания", route: "Хиртсхальс ⟷ Ставангер", distance: 386 },
+    { country: "Дания", route: "Хиртсхальс ⟷ Кристиансанн", distance: 146 },
+    { country: "Дания", route: "Хиртсхальс ⟷ Сейдисфьордюр", distance: 1581 },
+    
+    // Великобритания
+    { country: "Великобритания", route: "Тайн (Ньюкасл-апон-Тайн) ⟷ Эймёйден (Амстердам)", distance: 509 },
+    { country: "Великобритания", route: "Кингстон-апон-Халл (Гримсби) ⟷ Эсбьерг", distance: 615 },
+    { country: "Великобритания", route: "Кингстон-апон-Халл (Гримсби) ⟷ Европорт (Роттердам)", distance: 370 },
+    { country: "Великобритания", route: "Харидж (Филикстоу) ⟷ Европорт (Роттердам)", distance: 207 },
+    { country: "Великобритания", route: "Дувр ⟷ Кале", distance: 49 },
+    { country: "Великобритания", route: "Фолкстон (Дувр) ⟷ Кале(жд)", distance: 60 },
+    { country: "Великобритания", route: "Плимут ⟷ Роскоф", distance: 196 },
+    { country: "Великобритания", route: "Плимут ⟷ Бильбао", distance: 842 },
+    { country: "Великобритания", route: "Плимут ⟷ Сантандер", distance: 846 },
+    
+    // Греция
+    { country: "Греция", route: "Игуменица (Янина) ⟷ Бари", distance: 446 },
+    { country: "Греция", route: "Игуменица (Янина) ⟷ Анкона", distance: 811 },
+    { country: "Греция", route: "Игуменица (Янина) ⟷ Триест", distance: 1026 },
+    { country: "Греция", route: "Игуменица (Янина) ⟷ Аргостолион", distance: 246 },
+    { country: "Греция", route: "Патры ⟷ Бари", distance: 600 },
+    { country: "Греция", route: "Патры ⟷ Анкона", distance: 961 },
+    { country: "Греция", route: "Патры ⟷ Триест", distance: 1200 },
+    { country: "Греция", route: "Патры ⟷ Аргостолион", distance: 131 },
+    { country: "Греция", route: "Ханья ⟷ Пирей (Афины)", distance: 290 },
+    { country: "Греция", route: "Ханья ⟷ Каламата", distance: 290 },
+    { country: "Греция", route: "Ираклион ⟷ Пирей (Афины)", distance: 320 },
+    { country: "Греция", route: "Родос ⟷ Пирей (Афины)", distance: 480 },
+    { country: "Греция", route: "Хиос ⟷ Кавала", distance: 350 },
+    { country: "Греция", route: "Хиос ⟷ Пирей (Афины)", distance: 290 },
+    { country: "Греция", route: "Хиос ⟷ Митилена", distance: 120 },
+    { country: "Греция", route: "Митилена ⟷ Кавала", distance: 370 },
+    { country: "Греция", route: "Ликсури ⟶ Аргостолион", distance: 6 },
+    
+    // Испания
+    { country: "Испания", route: "Бильбао ⟷ Плимут", distance: 842 },
+    { country: "Испания", route: "Сантандер ⟷ Плимут", distance: 846 },
+    { country: "Испания", route: "Барселона ⟷ Порто-Торрес (Сассари)", distance: 578 },
+    { country: "Испания", route: "Барселона ⟷ Неаполь", distance: 1050 },
+    { country: "Испания", route: "Валенсия ⟷ Палермо", distance: 1250 },
+    
+    // Италия
+    { country: "Италия", route: "Порто-Торрес (Сассари) ⟷ Аяччо", distance: 135 },
+    { country: "Италия", route: "Порто-Торрес (Сассари) ⟷ Барселона", distance: 578 },
+    { country: "Италия", route: "Кальяри ⟷ Неаполь", distance: 500 },
+    { country: "Италия", route: "Кальяри ⟷ Палермо", distance: 420 },
+    { country: "Италия", route: "Мессина ⟷ Вилла-Сан-Джованни", distance: 8 },
+    { country: "Италия", route: "Палермо ⟷ Валенсия", distance: 1250 },
+    { country: "Италия", route: "Палермо ⟷ Неаполь", distance: 335 },
+    { country: "Италия", route: "Неаполь ⟷ Барселона", distance: 1050 },
+    { country: "Италия", route: "Триест ⟷ Анкона", distance: 251 },
+    { country: "Италия", route: "Триест ⟷ Бари", distance: 735 },
+    { country: "Италия", route: "Триест ⟷ Игуменица (Янина)", distance: 1026 },
+    { country: "Италия", route: "Триест ⟷ Патры", distance: 1200 },
+    { country: "Италия", route: "Анкона ⟷ Сплит", distance: 240 },
+    { country: "Италия", route: "Анкона ⟷ Дуррес", distance: 580 },
+    { country: "Италия", route: "Анкона ⟷ Игумениция (Янина)", distance: 811 },
+    { country: "Италия", route: "Анкона ⟷ Патры", distance: 961 },
+    { country: "Италия", route: "Бари ⟷ Дуррес", distance: 225 },
+    { country: "Италия", route: "Бари ⟷ Игуменица (Янина)", distance: 446 },
+    { country: "Италия", route: "Бари ⟷ Патры", distance: 600 },
+    
+    // Нидерланды
+    { country: "Нидерланды", route: "Эймёйден (Амстердам) ⟷ Тайн (Ньюкасл-апон-Тайн)", distance: 509 },
+    { country: "Нидерланды", route: "Европорт (Роттердам) ⟷ Кингстон-апон-Халл (Гримсби)", distance: 370 },
+    { country: "Нидерланды", route: "Европорт (Роттердам) ⟷ Харидж (Филикстоу)", distance: 207 },
+    { country: "Нидерланды", route: "Европорт (Роттердам) ⟷ Торлауксхёбн", distance: 2073 },
+    
+    // Норвегия
+    { country: "Норвегия", route: "Берген ⟷ Хиртсхальс", distance: 591 },
+    { country: "Норвегия", route: "Ставангер ⟷ Хиртсхальс", distance: 386 },
+    { country: "Норвегия", route: "Кристиансанн ⟷ Хиртсхальс", distance: 146 },
+    { country: "Норвегия", route: "Осло ⟷ Фредериксхавн", distance: 291 },
+    { country: "Норвегия", route: "Богнес (Будё) ⟷ Скарбергет (Нарвик)", distance: 11 },
+    { country: "Норвегия", route: "Свольвер ⟷ Скутвик (Будё)", distance: 41 },
+    { country: "Норвегия", route: "Олесун ⟷ Сейдисфьордюр", distance: 1051 },
+    
+    // Исландия
+    { country: "Исландия", route: "Сейдисфьордюр ⟷ Олесун", distance: 1051 },
+    { country: "Исландия", route: "Сейдисфьордюр ⟷ Хиртсхальс", distance: 1581 },
+    { country: "Исландия", route: "Торлауксхёбн ⟷ Европорт (Роттердам)", distance: 2073 },
+    { country: "Исландия", route: "Стиккисхоульмюр ⟷ Брьяунслайкюр", distance: 60 },
+    
+    // Польша
+    { country: "Польша", route: "Гдыня (Гданьск) ⟷ Карлскруна", distance: 325 },
+    { country: "Польша", route: "Гданьск ⟷ Нюнесхамн", distance: 515 },
+    
+    // Финляндия
+    { country: "Финляндия", route: "Наантали ⟷ Капельшер", distance: 207 },
+    { country: "Финляндия", route: "Хельсинки ⟷ Таллин", distance: 82 },
+    { country: "Финляндия", route: "Хельсинки ⟷ Травемюнде", distance: 1256 },
+    { country: "Финляндия", route: "Вааса ⟷ Умео", distance: 101 },
+    
+    // Франция
+    { country: "Франция", route: "Кале ⟷ Дувр", distance: 49 },
+    { country: "Франция", route: "Кале(жд) ⟷ Фолкстон (Дувр)", distance: 60 },
+    { country: "Франция", route: "Роскоф ⟷ Плимут", distance: 196 },
+    { country: "Франция", route: "Марсель ⟷ Барселона", distance: 368 },
+    { country: "Франция", route: "Марсель ⟷ Порто-Веккью", distance: 460 },
+    { country: "Франция", route: "Аяччо ⟷ Порто-Торрес (Сассари)", distance: 135 },
+    
+    // Швеция
+    { country: "Швеция", route: "Гётеборг ⟷ Фредериксхавн", distance: 95 },
+    { country: "Швеция", route: "Треллеборг ⟷ Росток", distance: 180 },
+    { country: "Швеция", route: "Карлскруна ⟷ Гдыня (Гданьск)", distance: 325 },
+    { country: "Швеция", route: "Нюнесхамн ⟷ Гданьск", distance: 515 },
+    { country: "Швеция", route: "Нюнесхамн ⟷ Вентспилс", distance: 276 },
+    { country: "Швеция", route: "Капельшер ⟷ Палдиски", distance: 284 },
+    { country: "Швеция", route: "Капельшер ⟷ Наантали", distance: 207 },
+    { country: "Швеция", route: "Умео ⟷ Вааса", distance: 101 },
+    
+    // Эстония
+    { country: "Эстония", route: "Таллин ⟷ Хельсинки", distance: 82 },
+    { country: "Эстония", route: "Палдиски ⟷ Капельшер", distance: 284 },
+    
+    // Латвия
+    { country: "Латвия", route: "Вентспилс ⟷ Нюнесхамн", distance: 276 },
+    { country: "Латвия", route: "Лиепая ⟷ Травемюнде", distance: 730 },
+    
+    // Хорватия
+    { country: "Хорватия", route: "Сплит ⟷ Анкона", distance: 240 }
+];
 
             allFerries.forEach(f => f.searchText = `${f.country} ${f.route} ${f.distance}`.toLowerCase());
 
