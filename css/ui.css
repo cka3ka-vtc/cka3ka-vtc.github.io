@@ -1,0 +1,176 @@
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;
+  transition:opacity .7s var(--ease), visibility .7s;
+}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+
+.loader-brand{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(22px, 4vw, 28px);
+  font-weight:700;
+  letter-spacing:14px;
+  text-transform:uppercase;
+  color:var(--text);
+  padding-left:14px;
+  animation:brandIn 1s var(--ease-out);
+}
+.loader-brand span{
+  background:linear-gradient(135deg, var(--primary), var(--primary-soft));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.loader-progress{
+  width:min(280px,64vw);
+  height:2px;
+  background:var(--surface-2);
+  border-radius:2px;
+  overflow:hidden;
+}
+.loader-progress i{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg, var(--primary), var(--primary-soft));
+  border-radius:2px;
+  animation:loadFill 1.6s var(--ease) forwards;
+  box-shadow:0 0 12px var(--primary-glow);
+}
+
+.loader-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  font-weight:500;
+  animation:pulseText 2s ease-in-out infinite;
+}
+
+#toTop{
+  position:fixed;right:24px;bottom:24px;z-index:150;
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--primary);
+  display:grid;place-items:center;font-size:14px;
+  opacity:0;pointer-events:none;
+  transform:translateY(16px);
+  transition:all .35s var(--ease);
+}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{
+  background:var(--primary);
+  color:var(--on-primary);
+  border-color:transparent;
+  transform:translateY(-3px);
+  box-shadow:0 0 24px var(--primary-glow);
+}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:9px;
+  font-weight:600;font-size:13px;
+  border:1px solid transparent;
+  transition:box-shadow .22s var(--ease), background .15s var(--ease), color .15s var(--ease);
+  position:relative;overflow:hidden;
+  white-space:nowrap;
+  font-family:inherit;
+  cursor:pointer;
+}
+.btn i{font-size:12px;line-height:1}
+.btn .lolka-mark{width:1.9em;height:1.9em;flex-shrink:0}
+.btn:active{transform:scale(.97)}
+
+.btn-primary{
+  background:var(--primary);color:var(--text);
+}
+.btn-primary:hover{
+  box-shadow:0 0 18px rgba(var(--primary-rgb),.4);
+}
+
+.btn-ghost{
+  background:var(--surface);color:var(--text);
+  border-color:var(--border);
+}
+.btn-ghost:hover{
+  background:var(--surface-2);
+  border-color:var(--border-hover);
+}
+
+.btn-lolka{
+  background:var(--lolka);color:var(--text);
+  border-color:var(--lolka);
+}
+.btn-lolka:hover{
+  box-shadow:0 0 18px rgba(253,87,168,.4);
+}
+.btn-lolka svg{fill:currentColor}
+
+.btn .ripple{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,.4);
+  transform:scale(0);
+  animation:rippleAnim .7s ease-out forwards;
+  pointer-events:none;
+}
+
+.brand{
+  display:flex;align-items:center;flex-shrink:0;
+  position:relative;padding:4px 0;
+  gap:10px;
+}
+.brand-name{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size:17px;font-weight:700;
+  letter-spacing:3px;line-height:1;
+  text-transform:uppercase;
+  transition:color .3s var(--ease);
+  position:relative;
+}
+.brand-name::before{
+  content:'';
+  display:inline-block;
+  width:3px;
+  height:0.72em;
+  background:linear-gradient(135deg, var(--primary), var(--primary-soft));
+  border-radius:2px;
+  margin-right:10px;
+  vertical-align:baseline;
+  box-shadow:0 0 12px var(--primary-glow);
+  transition:transform .4s var(--ease), box-shadow .3s;
+}
+.brand:hover .brand-name{color:var(--primary-soft)}
+.brand:hover .brand-name::before{
+  transform:scaleY(1.15);
+  box-shadow:0 0 18px var(--primary-glow);
+}
+.brand-name small{
+  display:block;
+  font-family:'Inter',sans-serif;
+  font-size:9px;font-weight:500;
+  letter-spacing:1px;
+  color:var(--text-muted);
+  margin-top:6px;
+  white-space:nowrap;
+  text-transform:uppercase;
+  width:150px;
+  overflow:hidden;text-overflow:ellipsis;
+  transition:opacity .35s var(--ease), transform .35s var(--ease);
+}
+.brand-name small.fading{
+  opacity:0;transform:translateY(-4px);
+}
+
+.brand-particle{
+  position:absolute;
+  width:4px;height:4px;
+  border-radius:50%;
+  background:var(--primary);
+  box-shadow:0 0 8px var(--primary);
+  pointer-events:none;z-index:10;
+  animation:particleBurst .75s ease-out forwards;
+}

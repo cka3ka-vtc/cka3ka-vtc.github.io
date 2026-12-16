@@ -1,0 +1,62 @@
+{
+  "updatedAt": "2026-12-16T09:25:06.848936+00:00",
+  "events": [
+    {
+      "date": "2026-12-16",
+      "dateRaw": "16 декабря 2026 г.",
+      "startCity": "Bern",
+      "startCompany": "EuroAcres",
+      "finishCity": "Nice",
+      "finishCompany": "Kaarfor",
+      "start": "2026-12-16T19:00:00+03:00",
+      "meetTime": "18:30",
+      "timeRaw": "19:00",
+      "server": "Simulation 1",
+      "distance": "801 км",
+      "duration": "1 ч.",
+      "durationMin": 60,
+      "cargoMain": "Свежие травы (frshherbs)",
+      "cargoAlt": "",
+      "map": "https://vtcpanel.com/convimage/2549-482665cdf938922a.jpg",
+      "id": "1582619883101880440"
+    },
+    {
+      "date": "2026-12-16",
+      "dateRaw": "16 декабря 2026 г.",
+      "startCity": "Nice",
+      "startCompany": "Kaarfor",
+      "finishCity": "Ancona",
+      "finishCompany": "Exomar",
+      "start": "2026-12-16T20:00:00+03:00",
+      "meetTime": "19:45",
+      "timeRaw": "20:00",
+      "server": "TruckersMP - Simulation 1",
+      "distance": "801 км",
+      "duration": "1 ч.",
+      "durationMin": 60,
+      "cargoMain": "Пластиковая тара (usedplast)",
+      "cargoAlt": "",
+      "map": "https://vtcpanel.com/convimage/2549-ee8002833e7ad20a.jpg",
+      "id": "1582619963770798192"
+    },
+    {
+      "date": "2026-12-16",
+      "dateRaw": "16 декабря 2026 г.",
+      "startCity": "Ancona",
+      "startCompany": "Exomar",
+      "finishCity": "Klagenfurt am Wörthersee",
+      "finishCompany": "EuroAcres",
+      "start": "2026-12-16T21:00:00+03:00",
+      "meetTime": "20:45",
+      "timeRaw": "21:00",
+      "server": "TruckersMP - Simulation 1",
+      "distance": "801 км",
+      "duration": "1 ч.",
+      "durationMin": 60,
+      "cargoMain": "Саженцы (youngseed)",
+      "cargoAlt": "Оливковые деревья (olivetree)",
+      "map": "https://vtcpanel.com/convimage/2549-27dc5ca7abf34790.jpg",
+      "id": "1582620021132230696"
+    }
+  ]
+}
