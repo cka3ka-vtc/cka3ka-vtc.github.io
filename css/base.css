@@ -184,6 +184,10 @@ i{font-style:normal}
   transition:opacity .6s var(--ease-out), transform .6s var(--ease-out);
 }
 .rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}
+.rv.d2{transition-delay:.16s}
+.rv.d3{transition-delay:.24s}
+.rv.d4{transition-delay:.32s}
 
 @media (max-width:900px){
   .section{padding:clamp(48px, 7vh, 72px) 20px}
