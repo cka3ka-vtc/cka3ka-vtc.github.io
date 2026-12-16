@@ -101,7 +101,7 @@ footer{
   box-shadow:0 6px 18px var(--primary-glow);
 }
 .socials a[data-platform="discord"]:hover{background:var(--discord);color:#fff;box-shadow:0 6px 18px rgba(88,101,242,0.35)}
-.socials a[data-platform="lolka"]:hover{background:var(--lolka);color:#1a0410;box-shadow:0 6px 18px rgba(253,87,168,0.35)}
+.socials a[data-platform="lolka"]:hover{background:var(--lolka);color:#fff;box-shadow:0 6px 18px rgba(253,87,168,0.35)}
 .socials a[data-platform="youtube"]:hover{background:var(--youtube);color:#fff;box-shadow:0 6px 18px rgba(196,48,43,0.35)}
 
 .footer-bottom{
