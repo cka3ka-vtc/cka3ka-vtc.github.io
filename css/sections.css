@@ -192,8 +192,8 @@
   transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s;
 }
 .faq__x::after{transform:rotate(90deg)}
-.faq details.is-open .faq__x{background:rgb(var(--primary-rgb) / .14);border-color:rgb(var(--primary-rgb) / .14);transform:rotate(180deg)}
-.faq details.is-open .faq__x::before{transform:rotate(45deg);background:var(--c)}
+.faq details.is-open .faq__x{background:rgba(var(--primary-rgb),.14);border-color:rgba(var(--primary-rgb),.14);transform:rotate(180deg)}
+.faq details.is-open .faq__x::before{transform:rotate(45deg);background:#fff}
 .faq details.is-open .faq__x::after{transform:rotate(135deg);background:var(--c)}
 .faq details p{
   padding:0 22px 20px 54px;
