@@ -59,7 +59,7 @@ function formatDateRu(isoOrDate) {
 
 function renderEvents(container, events) {
   container.innerHTML = events.map((e, i) => `
-    <article class="cv-card rv d${i + 1}" data-start="${e.start}" data-dur="${e.durationMin || 40}">
+    <article class="cv-card rv in d${i + 1}" data-start="${e.start}" data-dur="${e.durationMin || 40}">
       <div class="cv-body">
         <div class="cv-head">
           <div class="cv-date">${formatDateRu(e.start || e.date)}</div>
@@ -240,7 +240,7 @@ export async function initEvents() {
   cvModalClose = document.getElementById('cvModalClose');
 
   try {
-    const res = await fetch(EVENTS_URL, { cache: 'no-store' });
+    const res = await fetch(`${EVENTS_URL}?v=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const events = Array.isArray(data.events) ? data.events.slice(0, 3) : [];
