@@ -42,6 +42,34 @@ function formatDateRu(isoOrDate) {
   }).replace(/\s*г\.?$/, '');
 }
 
+function placeholderHtml() {
+  return `
+    <div class="cv-map-placeholder-inner">
+      <i class="fa-regular fa-image"></i>
+      <span>Картинка отсутствует</span>
+    </div>
+  `;
+}
+
+function renderMapBlock(mapUrl) {
+  if (!mapUrl) {
+    return `
+      <div class="cv-map cv-map--placeholder" aria-hidden="true">
+        ${placeholderHtml()}
+      </div>
+    `;
+  }
+  return `
+    <div class="cv-map" data-map="${mapUrl}">
+      <img src="${mapUrl}" alt="Карта маршрута" loading="lazy">
+      <div class="cv-zoom">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        Карта
+      </div>
+    </div>
+  `;
+}
+
 function renderEvents(container, events) {
   container.innerHTML = events.map((e, i) => `
     <article class="cv-card rv in d${i + 1}" data-start="${e.start}">
@@ -101,13 +129,7 @@ function renderEvents(container, events) {
         </div>
       </div>
 
-      <div class="cv-map" data-map="${e.map}">
-        <img src="${e.map}" alt="Карта маршрута" loading="lazy">
-        <div class="cv-zoom">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-          Карта
-        </div>
-      </div>
+      ${renderMapBlock(e.map)}
 
       <div class="cv-overlay" aria-hidden="true">
         <div class="cv-overlay-inner">
@@ -176,7 +198,19 @@ function openMapModal(src) {
 
 function bindMapModal() {
   document.querySelectorAll('.cv-map').forEach(map => {
+    if (map.classList.contains('cv-map--placeholder')) return;
+
+    const img = map.querySelector('img');
+    if (img) {
+      img.addEventListener('error', () => {
+        map.classList.add('cv-map--placeholder');
+        map.removeAttribute('data-map');
+        map.innerHTML = placeholderHtml();
+      });
+    }
+
     map.addEventListener('click', () => {
+      if (map.classList.contains('cv-map--placeholder')) return;
       const src = map.dataset.map || map.querySelector('img')?.src;
       if (src) openMapModal(src);
     });
