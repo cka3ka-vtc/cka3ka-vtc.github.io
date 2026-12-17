@@ -1,10 +1,5 @@
 const EVENTS_URL = 'data/events.json';
-
-const STATUS = {
-  PLAN: 'plan',
-  LIVE: 'live',
-  DONE: 'done'
-};
+const LIVE_DURATION_MS = 40 * 60_000;
 
 function decl(n, w) {
   n = Math.abs(n) % 100;
@@ -15,26 +10,16 @@ function decl(n, w) {
   return w[2];
 }
 
-function getStatus(startIso, durationMin) {
-  const start = Date.parse(startIso);
-  const durationMs = (durationMin || 40) * 60_000;
-  const now = Date.now();
-
-  if (now < start) {
-    const tot = Math.ceil((start - now) / 60_000);
-    const d = Math.floor(tot / 1440);
-    const h = Math.floor((tot % 1440) / 60);
-    const m = tot % 60;
-    const parts = [];
-    if (d > 0) parts.push(`${d} ${decl(d, ['день', 'дня', 'дней'])}`);
-    if (h > 0) parts.push(`${h} ${decl(h, ['час', 'часа', 'часов'])}`);
-    if (m > 0 || !parts.length) parts.push(`${m} ${decl(m, ['минута', 'минуты', 'минут'])}`);
-    return { status: STATUS.PLAN, text: `До выезда осталось: ${parts.join(' ')}` };
-  }
-  if (now <= start + durationMs) {
-    return { status: STATUS.LIVE, text: 'Компания находится в пути' };
-  }
-  return { status: STATUS.DONE, text: 'Компания завершила конвой' };
+function formatCountdown(diffMs) {
+  const tot = Math.ceil(diffMs / 60_000);
+  const d = Math.floor(tot / 1440);
+  const h = Math.floor((tot % 1440) / 60);
+  const m = tot % 60;
+  const parts = [];
+  if (d > 0) parts.push(`${d} ${decl(d, ['день', 'дня', 'дней'])}`);
+  if (h > 0) parts.push(`${h} ${decl(h, ['час', 'часа', 'часов'])}`);
+  if (m > 0 || !parts.length) parts.push(`${m} ${decl(m, ['минута', 'минуты', 'минут'])}`);
+  return parts.join(' ');
 }
 
 function renderEmpty(container) {
@@ -59,7 +44,7 @@ function formatDateRu(isoOrDate) {
 
 function renderEvents(container, events) {
   container.innerHTML = events.map((e, i) => `
-    <article class="cv-card rv in d${i + 1}" data-start="${e.start}" data-dur="${e.durationMin || 40}">
+    <article class="cv-card rv in d${i + 1}" data-start="${e.start}">
       <div class="cv-body">
         <div class="cv-head">
           <div class="cv-date">${formatDateRu(e.start || e.date)}</div>
@@ -147,7 +132,6 @@ function updateConvoys() {
   const now = Date.now();
   document.querySelectorAll('.cv-card').forEach(c => {
     const st = Date.parse(c.dataset.start);
-    const dur = (+c.dataset.dur || 40) * 60_000;
     const badge = c.querySelector('.cv-status');
     const txt = c.querySelector('.cv-st-txt');
     if (!st || !badge || !txt) return;
@@ -156,17 +140,9 @@ function updateConvoys() {
     c.classList.remove('is-live', 'is-done');
 
     if (now < st) {
-      const tot = Math.ceil((st - now) / 60_000);
-      const d = Math.floor(tot / 1440);
-      const h = Math.floor((tot % 1440) / 60);
-      const m = tot % 60;
-      const parts = [];
-      if (d > 0) parts.push(`${d} ${decl(d, ['день', 'дня', 'дней'])}`);
-      if (h > 0) parts.push(`${h} ${decl(h, ['час', 'часа', 'часов'])}`);
-      if (m > 0 || !parts.length) parts.push(`${m} ${decl(m, ['минута', 'минуты', 'минут'])}`);
       badge.classList.add('plan');
-      txt.textContent = `До выезда осталось: ${parts.join(' ')}`;
-    } else if (now <= st + dur) {
+      txt.textContent = `До выезда осталось: ${formatCountdown(st - now)}`;
+    } else if (now <= st + LIVE_DURATION_MS) {
       badge.classList.add('live');
       txt.textContent = 'Компания находится в пути';
       c.classList.add('is-live');
