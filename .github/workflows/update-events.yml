@@ -3,23 +3,40 @@ name: Update events from Discord
 on:
   schedule:
     - cron: '0 3 * * *'     # 06:00 МСК (UTC+3)
-  workflow_dispatch:        # ручной запуск для отладки
+  workflow_dispatch:
 
 permissions:
-  contents: write           # нужно, чтобы закоммитить events.json
+  contents: write
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+    permissions:
+      contents: write
 
-      - uses: actions/setup-python@v5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install deps
         run: pip install -r scripts/requirements.txt
+
+      - name: Check secrets
+        env:
+          TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          CHANNEL: ${{ secrets.DISCORD_CHANNEL_ID }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "❌ DISCORD_BOT_TOKEN пуст"; exit 1; fi
+          if [ -z "$CHANNEL" ]; then echo "❌ DISCORD_CHANNEL_ID пуст"; exit 1; fi
+          echo "✅ Секреты заданы (длина токена: ${#TOKEN})"
 
       - name: Fetch events
         env:
@@ -27,10 +44,20 @@ jobs:
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
         run: python scripts/fetch_events.py
 
+      - name: Show events.json
+        run: |
+          echo "── data/events.json ──"
+          cat data/events.json || true
+
       - name: Commit events.json
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/events.json
-          git diff --cached --quiet || git commit -m "chore: update events.json"
-          git push
+          if git diff --cached --quiet; then
+            echo "ℹ️ events.json не изменился — коммит не нужен"
+          else
+            git commit -m "chore: update events.json"
+            git push
+            echo "✅ events.json закоммичен"
+          fi
