@@ -2,7 +2,7 @@ name: Update events from Discord
 
 on:
   schedule:
-    - cron: '0 3 * * *'     # 06:00 МСК (UTC+3)
+    - cron: '17 3 * * *'     # 06:17 МСК (UTC+3)
   workflow_dispatch:
 
 permissions:
