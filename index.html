@@ -108,13 +108,121 @@
     </div>
   </section>
 
-  <section class="section event-section" id="event">
+  <section class="section event-section convoy-section" id="event">
     <div class="container">
       <div class="center-head rv">
         <h2 class="heading">Ближайшие события</h2>
       </div>
-      <div class="cv-list" id="eventList"></div>
+      <div class="convoys-grid" id="eventList"></div>
     </div>
+
+    <!-- Модалка для деталей конвой-рейса -->
+    <dialog id="convoyModal" aria-labelledby="convoyModalTitle">
+      <div class="engine-panel" id="enginePanel" data-status="upcoming">
+        <div class="engine-topbar stagger-1">
+          <div class="engine-title-group">
+            <span class="asset-type-bar"></span>
+            <h2 class="modal-title" id="convoyModalTitle">Подробности конвой-рейса</h2>
+          </div>
+          <button class="close-btn" id="closeConvoyBtn" aria-label="Закрыть модальное окно">
+            <span class="close-btn__circle"></span>
+            <span class="close-btn__line close-btn__line--1"></span>
+            <span class="close-btn__line close-btn__line--2"></span>
+          </button>
+        </div>
+
+        <div class="engine-subbar stagger-1">
+          <div class="mp-tags">
+            <span class="mp-server-badge" data-bind="mpServer">—</span>
+          </div>
+          <div class="countdown-pill">
+            <span id="countdownLabel">До сбора:</span>
+            <span class="countdown-pill__time" id="countdownTimer">--:--:--</span>
+          </div>
+        </div>
+
+        <div class="engine-scroll-body" id="modalScrollBody">
+          <div class="route-map-card stagger-1" id="routeMapCard" title="Нажмите для увеличения и осмотра">
+            <div class="map-distance-overlay" data-bind="distance">—</div>
+            <img id="routeMapImage" alt="Карта маршрута конвой-рейса">
+            <div class="route-map-fallback" id="routeMapFallback">
+              <div class="route-map-fallback__route">
+                <span class="route-map-fallback__dot route-map-fallback__dot--start"></span>
+                <span class="route-map-fallback__line"></span>
+                <span class="route-map-fallback__pin">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+                    <line x1="9" y1="3" x2="9" y2="18"></line>
+                    <line x1="15" y1="6" x2="15" y2="21"></line>
+                  </svg>
+                </span>
+                <span class="route-map-fallback__line"></span>
+                <span class="route-map-fallback__dot route-map-fallback__dot--end"></span>
+              </div>
+              <div class="route-map-fallback__title">Схема маршрута недоступна</div>
+              <div class="route-map-fallback__sub">Ориентируйтесь по городам и базам отправления/назначения ниже</div>
+            </div>
+            <button type="button" class="zoom-map-btn" id="zoomMapBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line class="zoom-icon-plus" x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+              <span id="zoomBtnText">Приблизить</span>
+            </button>
+          </div>
+
+          <div class="route-endpoints stagger-2">
+            <div class="endpoint-card">
+              <div class="endpoint-card__header">
+                <span class="dot dot--start"></span><span>Старт</span>
+              </div>
+              <div class="endpoint-card__city" data-bind="startCity">—</div>
+              <div class="endpoint-card__base" data-bind="startBase">—</div>
+            </div>
+            <div class="endpoint-card">
+              <div class="endpoint-card__header">
+                <span class="dot dot--end"></span><span>Финиш</span>
+              </div>
+              <div class="endpoint-card__city" data-bind="endCity">—</div>
+              <div class="endpoint-card__base" data-bind="endBase">—</div>
+            </div>
+          </div>
+
+          <div class="schedule-bar stagger-2">
+            <div class="time-cell">
+              <span class="time-cell__label">Дата</span>
+              <span class="time-cell__val" data-bind="date">—</span>
+            </div>
+            <div class="time-cell">
+              <span class="time-cell__label">Сборы</span>
+              <span class="time-cell__val" data-bind="gatherTime">—</span>
+            </div>
+            <div class="time-cell">
+              <span class="time-cell__label">Выезд</span>
+              <span class="time-cell__val" data-bind="departureTime">—</span>
+            </div>
+          </div>
+
+          <div class="details-group stagger-3">
+            <div class="details-group__header">Спецификация груза</div>
+            <div class="prop-row">
+              <span class="prop-row__key">Основной груз</span>
+              <span class="prop-row__val" data-bind="mainCargo">—</span>
+            </div>
+            <div class="prop-row">
+              <span class="prop-row__key">Дополнительный груз</span>
+              <span class="prop-row__val" data-bind="extraCargo">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="engine-footer stagger-3">
+          <button class="btn-ghost" id="cancelConvoyBtn">Закрыть</button>
+        </div>
+      </div>
+    </dialog>
   </section>
 
   <section class="section" id="about">
@@ -435,13 +543,7 @@
   </div>
 </div>
 
-<div id="cvModal" class="cv-modal" role="dialog" aria-modal="true" aria-label="Просмотр карты">
-  <button class="cv-modal-close" id="cvModalClose" aria-label="Закрыть">
-    <i class="fa-solid fa-xmark"></i>
-  </button>
-  <img id="cvModalImg" src="" alt="Карта маршрута">
-</div>
-
+</body>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
