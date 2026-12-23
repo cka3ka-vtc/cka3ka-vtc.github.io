@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CKA3KA • Новогодний Конвой</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<style>
+:root{--bg:#06080e;--s:#0d1017;--s2:#131722;--l:rgba(255,255,255,.08);--ac:#87CEFA;--t:#ffffff;--m:#94a3b8;--dm:#64748b;--wc:#87CEFA}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--t);font-family:"Inter","SF Pro Display",-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.vp{position:relative;z-index:10;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px;perspective:1200px;background:radial-gradient(ellipse 75% 50% at 50% 0%,rgba(135,206,250,.11),transparent 65%)}
+.box{width:100%;max-width:780px;background:rgba(11,14,21,.92);border:1px solid rgba(255,255,255,.11);border-radius:16px;box-shadow:0 32px 96px rgba(0,0,0,.88),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(24px);overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:translateY(40px) rotateX(8deg) scale(.92);filter:blur(8px);animation:wowEnter .95s cubic-bezier(.16,1,.3,1) .1s forwards}
+@keyframes wowEnter{to{opacity:1;transform:translateY(0) rotateX(0deg) scale(1);filter:blur(0)}}
+.hd{display:flex;align-items:center;justify-content:center;padding:16px 24px;background:rgba(8,10,16,.7);border-bottom:1px solid var(--l);opacity:0;transform:translateY(-14px);animation:elDrop .6s cubic-bezier(.16,1,.3,1) .35s forwards}
+@keyframes elDrop{to{opacity:1;transform:translateY(0)}}
+.brand{display:flex;align-items:center;font-size:1.18rem;font-weight:800;letter-spacing:.1em}
+.wave{display:inline-block;animation:wv 2.2s ease-in-out infinite,hu 3.5s ease-in-out infinite}
+@keyframes wv{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes hu{0%,100%{color:#fff}50%{color:var(--ac)}}
+.brand .wave:nth-child(2){animation-delay:.12s,.12s}.brand .wave:nth-child(3){animation-delay:.24s,.24s}.brand .wave:nth-child(4){animation-delay:.36s,.36s}.brand .wave:nth-child(5){animation-delay:.48s,.48s}.brand .wave:nth-child(6){animation-delay:.6s,.6s}
+.stage{position:relative;width:100%;height:400px;overflow:hidden}
+.bd{position:absolute;inset:0;padding:20px 28px 24px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;transition:opacity .45s ease,transform .45s cubic-bezier(.16,1,.3,1)}
+.bd.out{opacity:0;transform:scale(.96);pointer-events:none}
+.slots{display:flex;align-items:center;gap:12px;opacity:0;transform:scale(.88);animation:elDrop .55s cubic-bezier(.16,1,.3,1) .45s forwards}
+.slot{width:42px;height:42px;border-radius:10px;background:var(--s2);border:1px solid var(--l);display:flex;align-items:center;justify-content:center;color:var(--dm);transition:.35s;position:relative}
+.slot.act{border-color:rgba(135,206,250,.45);box-shadow:0 0 16px rgba(135,206,250,.18)}
+.slot.act::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac)}
+.slot.dn{border-color:color-mix(in srgb,var(--sc,var(--ac)) 45%,transparent);background:color-mix(in srgb,var(--sc,var(--ac)) 12%,var(--s2))}
+.slot.dn svg{width:20px;height:20px;animation:slotPop .45s cubic-bezier(.16,1,.3,1)}
+@keyframes slotPop{0%{transform:scale(.4) rotate(-18deg);opacity:0}100%{transform:scale(1) rotate(0deg);opacity:1}}
+.rw{position:relative;width:100%;height:116px;background:#07090e;border:1px solid var(--l);border-radius:12px;overflow:hidden;box-shadow:inset 0 0 28px rgba(0,0,0,.9);opacity:0;transform:translateY(16px);animation:elDrop .6s cubic-bezier(.16,1,.3,1) .52s forwards}
+.rw::before,.rw::after{content:"";position:absolute;top:0;bottom:0;width:95px;z-index:5;pointer-events:none}
+.rw::before{left:0;background:linear-gradient(90deg,#07090e 18%,transparent)}.rw::after{right:0;background:linear-gradient(-90deg,#07090e 18%,transparent)}
+.scn{position:absolute;top:0;bottom:0;left:50%;width:48px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(135,206,250,.11),transparent 72%);z-index:6;pointer-events:none}
+.scn::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);border-left:7px solid transparent;border-right:7px solid transparent;border-top:8px solid var(--ac);filter:drop-shadow(0 0 6px var(--ac))}
+.scn::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:8px solid var(--ac);filter:drop-shadow(0 0 6px var(--ac))}
+.scn-core{position:absolute;top:10px;bottom:10px;left:50%;width:1px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,rgba(135,206,250,.55),transparent)}
+.rl{display:flex;align-items:center;height:100%;will-change:transform}
+.cd{flex:0 0 122px;height:86px;margin:0 6px;border-radius:10px;background:var(--s2);border:1px solid var(--l);display:flex;align-items:center;justify-content:center;transition:transform .4s cubic-bezier(.16,1,.3,1),background .4s;position:relative;overflow:hidden}
+.cd::after{content:"";position:absolute;bottom:0;left:28%;right:28%;height:2px;background:var(--c,var(--ac));opacity:.6;border-radius:2px}
+.cd::before{content:"";position:absolute;top:-50%;left:-130%;width:75%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);transform:rotate(25deg);pointer-events:none}
+.cd.wn{transform:scale(1.06);background:linear-gradient(155deg,rgba(255,255,255,.09),var(--s2));border-color:rgba(255,255,255,.16)}
+.cd.wn::before{animation:cardSheen .85s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes cardSheen{to{left:165%}}
+/* Блок поздравления: только тонкая верхняя подсветка без цветной заливки внутри */
+.res{position:relative;width:100%;flex:1;background:linear-gradient(165deg,rgba(22,28,44,.95) 0%,rgba(12,15,23,.98) 100%);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:20px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.45);overflow:hidden;opacity:0;transform:translateY(16px);animation:elDrop .6s cubic-bezier(.16,1,.3,1) .6s forwards}
+.res::after{content:"";position:absolute;top:0;left:14%;right:14%;height:2px;background:linear-gradient(90deg,transparent,var(--wc),transparent);box-shadow:0 2px 14px var(--wc);opacity:0;transition:opacity .45s ease}
+.res.hi::after{opacity:1}
+.rh{position:relative;z-index:2;font-size:1.32rem;font-weight:800;letter-spacing:-.015em;background:linear-gradient(180deg,#ffffff 25%,#bae6fd 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:2px}
+.r-sep{position:relative;z-index:2;width:48px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--wc),transparent);margin:9px auto 11px;opacity:.85;transition:.4s}
+.rp{position:relative;z-index:2;font-size:.94rem;line-height:1.62;color:#cbd5e1;max-width:630px;font-weight:400}
+.glow-in{animation:glIn .55s cubic-bezier(.16,1,.3,1)}
+@keyframes glIn{0%{opacity:0;transform:translateY(6px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.ov{position:absolute;inset:0;padding:22px 26px;background:var(--s);display:flex;flex-direction:column;justify-content:space-between;gap:12px;opacity:0;transform:translateY(18px) scale(.98);pointer-events:none;transition:opacity .5s ease,transform .5s cubic-bezier(.16,1,.3,1);z-index:20}
+.ov.sh{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.ov-top{text-align:center}
+.ov-top h2{font-size:1.26rem;font-weight:800;letter-spacing:-.01em;color:#fff;margin-bottom:5px}
+.ov-top p{font-size:.86rem;color:var(--m);line-height:1.48;max-width:650px;margin:0 auto}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--s2);border:1px solid var(--l);border-radius:10px;padding:13px 16px;opacity:0;transform:translateY(12px)}
+.ov.sh .tile{animation:tUp .45s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,0s)}
+@keyframes tUp{to{opacity:1;transform:translateY(0)}}
+.tl-k{font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dm);margin-bottom:5px}
+.tl-v{font-size:.98rem;font-weight:700;color:#fff}
+.ft{display:flex;align-items:center;justify-content:space-between;padding:15px 24px;background:rgba(8,10,16,.7);border-top:1px solid var(--l);gap:12px;flex-wrap:wrap;opacity:0;transform:translateY(12px);animation:elDrop .6s cubic-bezier(.16,1,.3,1) .68s forwards}
+.fs{font-size:.78rem;color:var(--m);font-weight:500}.fa{display:flex;gap:10px;flex-wrap:wrap}
+.bm{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:8px;border:none;background:var(--ac);color:#06080e;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 22px rgba(135,206,250,.32);transition:.2s}
+.bm:hover:not(:disabled){background:#bae6fd;transform:translateY(-1px)}.bm:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}.bm.hdn{display:none}
+.bg{display:none;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;border:1px solid rgba(135,206,250,.35);background:var(--s2);color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:.2s}
+.bg.sh{display:inline-flex}.bg:hover{border-color:var(--ac);background:rgba(135,206,250,.12);color:var(--ac);transform:translateY(-1px)}
+.ic{width:28px;height:28px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ics{width:15px;height:15px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+@media(max-width:640px){.stage{height:530px}.g2,.g3{grid-template-columns:1fr}.ft{flex-direction:column;align-items:stretch}.bm,.bg{justify-content:center;width:100%}}
+</style></head><body><canvas id="fx"></canvas><div class="vp"><div class="box">
+<header class="hd"><div class="brand" aria-label="CKA3KA"><span class="wave">C</span><span class="wave">K</span><span class="wave">A</span><span class="wave">3</span><span class="wave">K</span><span class="wave">A</span></div></header>
+<div class="stage">
+<main class="bd" id="bd"><div class="slots"><div class="slot act" id="d1"></div><div class="slot" id="d2"></div><div class="slot" id="d3"></div></div><div class="rw" id="rw"><div class="scn"><div class="scn-core"></div></div><div class="rl" id="rl"></div></div><div class="res" id="rs"><div class="rh" id="rh">Тайные сюрпризы от CKA3KA</div><div class="r-sep"></div><div class="rp" id="rp">Запустите рулетку и откройте по очереди три запечатанных подарка.</div></div></main>
+<section class="ov" id="ov">
+<div class="ov-top"><h2>Приглашение на Новогодний конвой</h2><p>Коллеги, в преддверии Нового года компания CKA3KA организует праздничный рейс и будет искренне рада видеть ваш коллектив в общей колонне. Присоединяйтесь, чтобы достойно завершить уходящий сезон в хорошей компании.</p></div>
+<div class="g2"><div class="tile" style="--d:.05s"><div class="tl-k">Сервер</div><div class="tl-v">TruckersMP — Simulation 1</div></div><div class="tile" style="--d:.12s"><div class="tl-k">До старта</div><div class="tl-v" id="cdv">...</div></div></div>
+<div class="g3"><div class="tile" style="--d:.18s"><div class="tl-k">Дата</div><div class="tl-v">26 декабря</div></div><div class="tile" style="--d:.24s"><div class="tl-k">Сборы</div><div class="tl-v">18:30 (МСК)</div></div><div class="tile" style="--d:.30s"><div class="tl-k">Выезд</div><div class="tl-v">18:50 (МСК)</div></div></div>
+<div class="g2"><div class="tile" style="--d:.36s"><div class="tl-k">Основной груз</div><div class="tl-v">Фейерверки</div></div><div class="tile" style="--d:.42s"><div class="tl-k">Дополнительный груз</div><div class="tl-v">Подарки</div></div></div>
+</section></div>
+<footer class="ft"><div class="fs" id="fs">Открыто подарков: 0 из 3</div><div class="fa"><a class="bg" id="bc" href="https://vtcpanel.com/convoy?key=2549-95674-1388042-22488" target="_blank" rel="noopener"><span>Данные на VTC Panel</span><svg class="ics" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="bm" id="bt"><span id="bl">Открыть подарок</span></button></div></footer>
+</div></div><script>
+const _0x1=[
+"Уважаемые коллеги! Компания CKA3KA выражает вам искреннюю признательность за высокий профессионализм, взаимоуважение на трассе и ту достойную атмосферу, которую вы привносите в каждый совместный рейс. Приятно разделять дорогу с такими надёжными партнёрами.",
+"От лица всего коллектива CKA3KA благодарим вас за прекрасное сотрудничество в уходящем году. Ваша слаженность, дисциплина и доброжелательность в пути служат отличным примером настоящего дорожного товарищества.",
+"Коллеги, искренне ценим сложившиеся между нашими компаниями тёплые и партнёрские отношения. Спасибо за готовность всегда поддержать в сложной дорожной обстановке и за неизменно высокий уровень организации на маршрутах.",
+"Компания CKA3KA от всей души благодарит ваш коллектив за общие километры пути, корректность в эфире и надёжное плечо на трассе. Встречать вашу колонну в рейсе — всегда знак порядка и взаимного уважения.",
+"Уважаемые друзья и партнёры по дороге! Благодарим вас за продуктивный и яркий год, за вашу выдержку, точность и умение превращать любой совместный выезд в образцовое и приятное событие.",
+"От имени компании CKA3KA выражаем вам глубокое уважение и благодарность за надёжность и открытость. С такими коллегами по трассе любая дистанция проходит спокойно, слаженно и с неизменным удовольствием.",
+"Коллеги, спасибо вам за конструктивное взаимодействие, взаимную выручку и культуру вождения, которую ваш состав демонстрирует на каждом маршруте. Желаем вашей компании дальнейшего процветания и ровных дорог.",
+"Благодарим вас за добрые партнёрские связи, которые за этот год только окрепли. Ваша команда — это образец сплочённости и надёжности, с которым всегда приятно встретиться на общих направлениях.",
+"Уважаемые коллеги! Коллектив CKA3KA признателен вам за внимание к деталям, дружеский настрой и ту уверенность на дороге, которую даёт соседство с опытными и ответственными водителями.",
+"От всей души благодарим ваш состав за совместные рейсы и взаимную поддержку в уходящем сезоне. Пусть наше добрососедство на виртуальных трассах продолжает приносить только положительные эмоции и достойные результаты!"
+],
+_0x2=[
+"Друзья, команда CKA3KA от всей души поздравляет вас с Наступающим 2027 Новым Годом! Пусть грядущий год станет для каждого из вас временем больших побед, смелых начинаний и ярких событий. Желаем, чтобы в каждом доме царили тепло, уют, взаимная любовь и крепкое здоровье!",
+"С Наступающим Новым Годом, друзья! Пусть бой курантов откроет новую главу вашей жизни, полную вдохновения, благополучия и искренней радости. Желаем, чтобы все заветные мечты исполнялись легко, а рядом всегда были верные и надёжные люди!",
+"Команда CKA3KA поздравляет вас с самым волшебным праздником в году! Пусть 2027 год принесёт в вашу жизнь финансовую стабильность, душевную гармонию, неиссякаемую энергию и множество поводов для гордости за себя и своих близких!",
+"От всего сердца поздравляем вас с Наступающим Новым Годом! Пусть уходящий год заберёт с собой все тревоги и усталость, а новый подарит свежие силы, удачу в каждом деле, светлые эмоции и по-настоящему счастливые моменты!",
+"С Новым 2027 Годом! Желаем, чтобы каждый день приносил приятные сюрпризы, добрые новости и уверенность в завтрашнем дне. Пусть в вашей семье всегда звучит искренний смех, а в сердце живёт вера в чудеса!",
+"Дорогие друзья, с Наступающим Новым Годом! Пусть праздничные огни осветят начало самого щедрого, доброго и успешного года в вашей жизни. Желаем вам мирного неба, домашнего уюта, крепчайшего здоровья и исполнения самых смелых планов!",
+"Команда CKA3KA желает вам в наступающем году ярких путешествий, незабываемых встреч и большого личного счастья! Пусть любая цель покоряется без преград, а удача становится вашим верным спутником на протяжении всех двенадцати месяцев!",
+"С Наступающим Новым Годом! Пусть этот праздник наполнит ваш дом ароматом мандаринов, теплом дружеских улыбок и верой в лучшее. Желаем вам процветания, внутренней силы, оптимизма и бесконечного числа поводов для радости!",
+"Поздравляем с Наступающим 2027 Годом! Пусть в новом году у вас всегда будет время на любимые увлечения, отдых в кругу близких и реализацию самых амбициозных идей. Счастья, любви и благополучия вам и вашим семьям!",
+"Друзья, с Наступающим Новым Годом от всей команды CKA3KA! Пусть каждый новый день будет лучше предыдущего, пусть мечты превращаются в реальность, а рядом всегда остаются люди, с которыми хочется делить самые счастливые мгновения!"
+];
+
+const _0x3=[
+{c:"#87CEFA",i:'<svg class="ic" style="color:#87CEFA" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>'},
+{c:"#34D399",i:'<svg class="ic" style="color:#34D399" viewBox="0 0 24 24"><path d="M12 2L6 9h4l-5 6h5l-6 6h16l-6-6h5l-5-6h4z"/><line x1="12" y1="21" x2="12" y2="23"/></svg>'},
+{c:"#FB7185",i:'<svg class="ic" style="color:#FB7185" viewBox="0 0 24 24"><path d="M16 18V8a4 4 0 0 0-8 0v1"/><path d="M16 11l-2 2"/><path d="M16 15l-2 2"/></svg>'},
+{c:"#FBBF24",i:'<svg class="ic" style="color:#FBBF24" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M10 7V5a2 2 0 0 1 4 0v2"/><path d="M9 12a4 4 0 0 1 3-2"/></svg>'}
+],$=e=>document.getElementById(e),_T=new Date("2026-12-26T18:30:00+03:00").getTime();
+
+function _fmt(){
+const d=_T-Date.now();if(d<=0)return"Сборы уже идут!";
+const D=d/864e5|0,H=d/36e5%24|0,M=d/6e4%60|0;
+const p=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c;
+return`${D} ${p(D,"день","дня","дней")}, ${H} ${p(H,"час","часа","часов")}, ${M} ${p(M,"минута","минуты","минут")}`;
+}
+
+let _ac=null,_bi=0;const _BL=[1046.5,1174.66,1318.51,1567.98,1760];
+function _fx(k){try{_ac||(_ac=new(window.AudioContext||window.webkitAudioContext));"suspended"===_ac.state&&_ac.resume();const t=_ac.currentTime;if(1===k){const f=_BL[_bi++%_BL.length],o=_ac.createOscillator(),g=_ac.createGain();o.type="sine";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.0008,t+.16);o.connect(g);g.connect(_ac.destination);o.start();o.stop(t+.16)}else if(2===k){[523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>{const o=_ac.createOscillator(),g=_ac.createGain();o.type="triangle";o.frequency.setValueAtTime(f,t+i*.065);g.gain.setValueAtTime(.065,t+i*.065);g.gain.exponentialRampToValueAtTime(.001,t+i*.065+.35);o.connect(g);g.connect(_ac.destination);o.start(t+i*.065);o.stop(t+i*.065+.35)})}else{const l=_ac.sampleRate*.28|0,b=_ac.createBuffer(1,l,_ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<l;i++)c[i]=(2*Math.random()-1)*Math.exp(-i/(_ac.sampleRate*.065));const s=_ac.createBufferSource();s.buffer=b;const f=_ac.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(860,t);const g=_ac.createGain();g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+.28);s.connect(f);f.connect(g);g.connect(_ac.destination);s.start()}}catch(e){}}
+
+const _cv=$("fx"),_cx=_cv.getContext("2d");let _W=_cv.width=innerWidth,_H=_cv.height=innerHeight;
+onresize=()=>{_W=_cv.width=innerWidth;_H=_cv.height=innerHeight};
+const _CL=["#87CEFA","#ffffff","#34D399","#FB7185","#FBBF24"],_amb=Array.from({length:45},()=>({x:Math.random()*_W,y:Math.random()*_H,r:2*Math.random()+.6,vy:-.45*Math.random()-.15,vx:.35*(Math.random()-.5),a:.6*Math.random()+.2,c:Math.random()>.5?"#ffffff":"#87CEFA"}));
+let _rk=[],_sp=[],_cf=[],_fl=0,_tmr=null;
+
+function _sl(pw=1){
+_fx(0);_fl=pw;
+[{x:.14*_W,y:.86*_H,a:-1.1},{x:.86*_W,y:.86*_H,a:-2.04}].forEach(c=>{for(let i=0;i<36;i++){const a=c.a+.6*(Math.random()-.5),v=12*Math.random()+7;_cf.push({x:c.x,y:c.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:7,h:3.5,col:_CL[i%5],r:6*Math.random(),l:115})}});
+[.22,.5,.78].forEach((r,i)=>setTimeout(()=>{const x=_W*r,y=_H*(.16+.12*Math.random());_rk.push({x,y:_H,ty:y,vy:(y-_H)/24,col:_CL[i%5]})},180*i));
+}
+
+function _dec(el,txt){
+clearInterval(_tmr);
+const ch="АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ0123456789*#%&@";let it=0;
+_tmr=setInterval(()=>{el.textContent=txt.split("").map((c,i)=>c===" "?" ":i<it?c:ch[Math.random()*ch.length|0]).join("");it+=4;if(it>txt.length){clearInterval(_tmr);el.textContent=txt}},18);
+}
+
+const _rl=$("rl"),_N=80;let _spn=0,_st=0,_win=null,_it=[];
+for(let i=0;i<_N;i++){const g=_0x3[i%4];_it.push(g);const d=document.createElement("div");d.className="cd";d.style.setProperty("--c",g.c);d.innerHTML=g.i;_rl.appendChild(d)}
+
+$("bt").onclick=()=>{
+if(_spn||_st>=3)return;_spn=1;$("bt").disabled=1;$("bl").textContent="Открываем...";_win&&_win.classList.remove("wn");
+const r=$("rs");r.classList.remove("hi");
+const req=_st,sl=60+(Math.random()*8|0);
+const cd=_rl.children[0],sw=cd.offsetWidth+12,ct=$("rw").offsetWidth/2,tx=-(sl*sw+sw/2-ct+.28*(Math.random()-.5)*sw);
+_rl.style.transform="translate3d(0,0,0)";const t0=performance.now();let lt=-1;
+!function f(now){
+const p=Math.min((now-t0)/4400,1),e=1===p?1:1-Math.pow(2,-10*p),x=tx*e;_rl.style.transform=`translate3d(${x}px,0,0)`;
+const cs=Math.floor((Math.abs(x)+ct)/sw);cs!==lt&&(lt=cs,_fx(1));
+if(p<1)requestAnimationFrame(f);else{
+_spn=0;_st++;_win=_rl.children[sl];_win.classList.add("wn");
+const gift=_it[sl];r.style.setProperty("--wc",gift.c);r.classList.add("hi");_fx(2);_sl(1);
+const sCur=$(`d${_st}`);sCur.className="slot dn";sCur.style.setProperty("--sc",gift.c);sCur.innerHTML=gift.i;
+if(0===req){$("bt").disabled=0;$("d2").classList.add("act");const h=$("rh");h.textContent="Уважаемым коллегам и партнёрам";h.className="rh glow-in";_dec($("rp"),_0x1[Math.random()*10|0]);$("bl").textContent="Открыть следующий подарок";$("fs").textContent="Открыто подарков: 1 из 3"}
+else if(1===req){$("bt").disabled=0;$("d3").classList.add("act");const h=$("rh");h.textContent="С Наступающим Новым Годом!";h.className="rh glow-in";_dec($("rp"),_0x2[Math.random()*10|0]);$("bl").textContent="Открыть последний подарок";$("fs").textContent="Открыто подарков: 2 из 3"}
+else{clearInterval(_tmr);$("bt").classList.add("hdn");$("bc").classList.add("sh");$("cdv").textContent=_fmt();setInterval(()=>{$("cdv").textContent=_fmt()},15e3);$("bd").classList.add("out");setTimeout(()=>$("ov").classList.add("sh"),180);$("fs").textContent="Все подарки открыты • Ждём вас на конвое!"}
+}}(t0)};
+
+!function lp(){
+_cx.clearRect(0,0,_W,_H);
+if(_fl>0){const g=_cx.createRadialGradient(_W/2,_H/2,0,_W/2,_H/2,Math.max(_W,_H)*.75);g.addColorStop(0,`rgba(255,255,255,${_fl*.48})`);g.addColorStop(.45,`rgba(135,206,250,${_fl*.22})`);g.addColorStop(1,"transparent");_cx.fillStyle=g;_cx.fillRect(0,0,_W,_H);_fl*=.9;_fl<.01&&(_fl=0)}
+_amb.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.y<0&&(p.y=_H);_cx.save();_cx.globalAlpha=p.a;_cx.fillStyle=p.c;_cx.shadowBlur=10;_cx.shadowColor=p.c;_cx.beginPath();_cx.arc(p.x,p.y,p.r,0,6.28);_cx.fill();_cx.restore()});
+for(let i=_rk.length-1;i>=0;i--){const r=_rk[i];r.y+=r.vy;_cx.fillStyle=r.col;_cx.fillRect(r.x-1,r.y,2,9);if(r.y<=r.ty){_fx(0);for(let k=0;k<44;k++){const a=6.28*k/44,v=4.4*Math.random()+1.4;_sp.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,col:r.col,a:1})}_rk.splice(i,1)}}
+for(let i=_sp.length-1;i>=0;i--){const p=_sp[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy=.96*p.vy+.045;p.a-=.018;if(p.a<=0){_sp.splice(i,1);continue}_cx.globalAlpha=p.a;_cx.fillStyle=p.col;_cx.beginPath();_cx.arc(p.x,p.y,1.8,0,6.28);_cx.fill();_cx.globalAlpha=1}
+for(let i=_cf.length-1;i>=0;i--){const c=_cf[i];c.x+=c.vx;c.y+=c.vy;c.vx*=.95;c.vy=.95*c.vy+.21;c.r+=.14;c.l--;if(c.l<=0){_cf.splice(i,1);continue}_cx.save();_cx.translate(c.x,c.y);_cx.rotate(c.r);_cx.fillStyle=c.col;_cx.fillRect(-c.w/2,-c.h/2,c.w,c.h);_cx.restore()}
+requestAnimationFrame(lp)}();
+setTimeout(()=>_sl(1.25),260);
+</script></body></html>
