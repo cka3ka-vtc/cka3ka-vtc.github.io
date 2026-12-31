@@ -7,6 +7,7 @@ import { initFaq } from './features/faq.js';
 import { initFerries } from './features/ferries.js';
 import { initDecorations } from './features/decorations.js';
 import { initFooterAge } from './features/footerAge.js';
+import { initNewYear } from './features/newYear.js';
 
 export function startAll() {
   startObservers();
@@ -15,6 +16,7 @@ export function startAll() {
 
 function initImmediate() {
   document.getElementById('currentYear').textContent = new Date().getFullYear();
+  initNewYear();
   initNav();
   initHero();
   initConvoy();
