@@ -413,7 +413,7 @@ export function initConvoy() {
       events = Array.isArray(data.events) ? data.events : [];
     } catch (err) {
       console.warn('[convoy] Не удалось загрузить события:', err);
-      container.innerHTML = '<div class="convoys-empty">Не удалось загрузить ближайшие события. Попробуйте обновить страницу.</div>';
+      container.innerHTML = '<div class="convoys-empty">Пока нет запланированных событий. Возможно они появятся позднее.</div>';
       return;
     }
 
