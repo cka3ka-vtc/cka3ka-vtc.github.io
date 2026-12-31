@@ -174,3 +174,156 @@
   pointer-events:none;z-index:10;
   animation:particleBurst .75s ease-out forwards;
 }
+
+/* =========================================================
+   NEW YEAR DESIGN — CKA3KA VTC (15 декабря — 15 января)
+   ========================================================= */
+html.theme-newyear {
+  --primary: #38bdf8;
+  --primary-rgb: 56, 189, 248;
+  --primary-soft: #bae6fd;
+  --primary-soft-rgb: 186, 230, 253;
+}
+
+/* 1. Падающие снежинки */
+#nySnowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 240;
+}
+
+/* 2. Красивая цветная гирлянда под шапкой */
+.ny-garland {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  height: 52px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 0 10px;
+  pointer-events: none;
+  z-index: 119;
+}
+
+.ny-garland::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0,1 Q60,13 120,1' fill='none' stroke='%231e293b' stroke-width='2.2'/%3E%3Cpath d='M0,1 Q60,13 120,1' fill='none' stroke='rgba(255,255,255,0.16)' stroke-width='0.8'/%3E%3C/svg%3E");
+  background-size: 120px 12px;
+  background-repeat: repeat-x;
+}
+
+.ny-bulb {
+  position: relative;
+  width: 10px;
+  height: 16px;
+  border-radius: 50% 50% 50% 50% / 32% 32% 68% 68%;
+  margin-top: 8px;
+  transform-origin: top center;
+  animation: nyBulbGlow 2.2s infinite alternate ease-in-out;
+}
+
+.ny-bulb::before {
+  content: '';
+  position: absolute;
+  top: -4.5px;
+  left: 2px;
+  width: 6px;
+  height: 5px;
+  background: linear-gradient(90deg, #92400e, #f59e0b, #92400e);
+  border-radius: 1.5px;
+}
+
+.ny-bulb::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 2.5px;
+  width: 2.5px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.ny-bulb:nth-child(odd) {
+  margin-top: 11px;
+}
+
+.ny-bulb:nth-child(4n+1) {
+  background: radial-gradient(circle at 50% 45%, #ffe4e6 0%, #f43f5e 55%, #be123c 100%);
+  box-shadow: 0 2px 8px rgba(244, 63, 94, 0.9), 0 6px 22px rgba(244, 63, 94, 0.55);
+}
+
+.ny-bulb:nth-child(4n+2) {
+  background: radial-gradient(circle at 50% 45%, #fef9c3 0%, #fbbf24 55%, #d97706 100%);
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.9), 0 6px 22px rgba(251, 191, 36, 0.55);
+}
+
+.ny-bulb:nth-child(4n+3) {
+  background: radial-gradient(circle at 50% 45%, #d1fae5 0%, #10b981 55%, #047857 100%);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.9), 0 6px 22px rgba(16, 185, 129, 0.55);
+}
+
+.ny-bulb:nth-child(4n+4) {
+  background: radial-gradient(circle at 50% 45%, #e0f2fe 0%, #38bdf8 55%, #0284c7 100%);
+  box-shadow: 0 2px 8px rgba(56, 189, 248, 0.9), 0 6px 22px rgba(56, 189, 248, 0.55);
+}
+
+@keyframes nyBulbGlow {
+  0%   { opacity: 0.42; transform: scale(0.93); filter: brightness(0.85); }
+  100% { opacity: 1;    transform: scale(1.06); filter: brightness(1.2); }
+}
+
+/* 3. Лежачий снег сверху целевых блоков во всю их ширину */
+html.theme-newyear #cta > .container,
+html.theme-newyear .about-feature,
+html.theme-newyear .convoy-mini-card,
+html.theme-newyear .hero-meta {
+  position: relative;
+}
+
+/* По умолчанию глубокий снег (для #cta > .container и .convoy-mini-card) */
+.ny-snow-cap {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 24px;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 4px 7px rgba(4, 8, 14, 0.72));
+}
+
+.ny-snow-cap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* На широком #cta > .container — самый глубокий сугроб */
+html.theme-newyear #cta > .container .ny-snow-cap {
+  height: 28px;
+}
+
+/* На разделительной линии .hero-meta — глубокий сугроб поверх линии */
+html.theme-newyear .hero-meta .ny-snow-cap {
+  top: -11px;
+  height: 20px;
+}
+
+/* Для карточек внутри .about-features оставляем аккуратный неглубокий слой */
+html.theme-newyear .about-features .about-feature .ny-snow-cap,
+html.theme-newyear .about-feature .ny-snow-cap {
+  top: -1px;
+  height: 13px;
+  filter: drop-shadow(0 3px 5px rgba(4, 8, 14, 0.6));
+}
